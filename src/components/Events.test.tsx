@@ -52,6 +52,27 @@ describe('Events', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('shows the date range for a multi-day event and keeps it listed until it ends', () => {
+    render(
+      <Events
+        events={[
+          {
+            ...event,
+            date: '2000-01-01',
+            endDate: '2999-06-05',
+            startTime: undefined,
+            endTime: undefined,
+          },
+        ]}
+      />,
+    )
+
+    expect(screen.getByText('Shine Night')).toBeInTheDocument()
+    expect(
+      screen.getByText(/sat\. jan\. 1st – wed\. jun\. 5th/i),
+    ).toBeInTheDocument()
+  })
+
   it('shows a "next date coming soon" placeholder once every event has passed', () => {
     render(<Events events={[{ ...event, date: '2000-01-01' }]} />)
 

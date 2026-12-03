@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import {
   EVENTS,
-  formatEventDate,
+  formatEventDates,
   formatEventTime,
   upcomingEvents,
 } from '@/lib/events'
@@ -105,7 +105,7 @@ function EventCard({ event }: { event: CvbaEvent }) {
               className="aspect-3/4 w-full rounded-lg object-cover shadow-md transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <p className="mt-6 font-semibold">
-              <time dateTime={event.date}>{formatEventDate(event.date)}</time>
+              <time dateTime={event.date}>{formatEventDates(event)}</time>
               {time && <span className="text-muted-foreground"> · {time}</span>}
             </p>
             <h3 className="group-hover:text-accent mt-3 text-xl font-semibold uppercase transition-colors">
@@ -157,9 +157,7 @@ function EventDetails({ event }: { event: CvbaEvent }) {
                 <div className="bg-secondary flex gap-3 rounded-lg p-4">
                   <CalendarDays className="text-accent mt-0.5 size-5 shrink-0" />
                   <p className="font-semibold">
-                    <time dateTime={event.date}>
-                      {formatEventDate(event.date)}
-                    </time>
+                    <time dateTime={event.date}>{formatEventDates(event)}</time>
                     {time && (
                       <span className="text-muted-foreground block font-normal">
                         {time}
