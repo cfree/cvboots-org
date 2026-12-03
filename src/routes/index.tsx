@@ -26,8 +26,8 @@ function Home() {
         <CommunityEducation />
         <Events />
         {/* <EmailSignup /> */}
-        <ContactForm />
         <Resources />
+        <ContactForm />
       </main>
       <Footer />
     </>
