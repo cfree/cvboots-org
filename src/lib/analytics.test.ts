@@ -8,17 +8,17 @@ describe('getAnalyticsScripts', () => {
     expect(getAnalyticsScripts(false)).toEqual([])
   })
 
-  it('includes the gtag.js snippet for G-MNB8N157DQ when it is a production build', () => {
+  it('includes the gtag.js snippet for G-9SV80Z61WY when it is a production build', () => {
     const scripts = getAnalyticsScripts(true)
 
     expect(scripts).toContainEqual(
       expect.objectContaining({
-        src: 'https://www.googletagmanager.com/gtag/js?id=G-MNB8N157DQ',
+        src: 'https://www.googletagmanager.com/gtag/js?id=G-9SV80Z61WY',
       }),
     )
     expect(scripts).toContainEqual(
       expect.objectContaining({
-        children: expect.stringContaining("gtag('config','G-MNB8N157DQ')"),
+        children: expect.stringContaining("gtag('config','G-9SV80Z61WY')"),
       }),
     )
   })

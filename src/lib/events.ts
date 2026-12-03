@@ -3,6 +3,8 @@ export type CvbaEvent = {
   title: string
   /** YYYY-MM-DD, local to the venue */
   date: string
+  /** YYYY-MM-DD, last day of a multi-day event */
+  endDate?: string
   /** 24-hour HH:MM */
   startTime?: string
   endTime?: string
@@ -18,6 +20,27 @@ export type CvbaEvent = {
 }
 
 export const EVENTS: Array<CvbaEvent> = [
+  {
+    id: 'twelve-boots-of-xmas-2026',
+    title: 'Twelve Boots of Xmas',
+    date: '2026-12-13',
+    endDate: '2026-12-24',
+    venue: 'Online',
+    address: 'Post with #twelvebootsofxmas and tag @cvbootblacks',
+    image: '/images/events/2026-12-13_twelve-boots-of-xmas.png',
+    imageAlt:
+      'Twelve Boots of Xmas flyer: clean one pair of boots every day from December 13 to Christmas Eve. #twelvebootsofxmas',
+    summary:
+      'Shine one pair of boots a day, December 13 through Christmas Eve, and post it with #twelvebootsofxmas. Bootblacks of every skill level welcome.',
+    description: `Last year our own @leather.wx cleaned a pair of boots every day for the twelve days before Xmas. This year we're making it a community event, and we want you in.
+
+Shine one pair a day, December 13–24. Post it on Instagram: before and after, your process, your setup. Tag #twelvebootsofxmas and @cvbootblacks.
+
+Don't have twelve pairs? Borrow your friends'. They get clean boots for the holidays, and you get the practice.
+
+Missed a day? Catch up. Starting late? Jump in. Every pair counts.`,
+    link: { label: 'Learn the basics', url: 'https://anyonecanshine.com' },
+  },
   {
     id: 'bike-night-2026-10',
     title: 'Bike Night hosted by Satyrs M/C',
@@ -133,6 +156,12 @@ export function formatEventDate(date: string) {
   return `${weekday}. ${month}. ${ordinal(d.getDate())}`
 }
 
+/** e.g. "Sat. Nov. 14th", or "Sun. Dec. 13th – Thu. Dec. 24th" */
+export function formatEventDates(event: CvbaEvent) {
+  const start = formatEventDate(event.date)
+  return event.endDate ? `${start} – ${formatEventDate(event.endDate)}` : start
+}
+
 /** e.g. "7PM – 10PM" */
 export function formatEventTime(event: CvbaEvent) {
   if (!event.startTime) return ''
@@ -140,10 +169,10 @@ export function formatEventTime(event: CvbaEvent) {
   return event.endTime ? `${start} – ${formatTime(event.endTime)}` : start
 }
 
-/** Events happening today or later, soonest first. */
+/** Events happening (or still running) today or later, soonest first. */
 export function upcomingEvents(events: Array<CvbaEvent>, now = new Date()) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   return events
-    .filter((event) => parseDate(event.date) >= today)
+    .filter((event) => parseDate(event.endDate ?? event.date) >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
 }

@@ -22,17 +22,17 @@ describe('production build', () => {
     expect(html).toContain('Bootblacks Stand Together')
   })
 
-  it('injects the gtag.js snippet for G-MNB8N157DQ into the prerendered page head', () => {
+  it('injects the gtag.js snippet for G-9SV80Z61WY into the prerendered page head', () => {
     const html = readFileSync(clientIndexHtml, 'utf-8')
     expect(html).toContain(
-      '<script src="https://www.googletagmanager.com/gtag/js?id=G-MNB8N157DQ" async',
+      '<script src="https://www.googletagmanager.com/gtag/js?id=G-9SV80Z61WY" async',
     )
-    expect(html).toContain("gtag('config','G-MNB8N157DQ')")
+    expect(html).toContain("gtag('config','G-9SV80Z61WY')")
   })
 
-  it('statically exposes the Netlify Forms signup form in the prerendered markup', () => {
+  it('statically exposes the Netlify Forms contact form in the prerendered markup', () => {
     const html = readFileSync(clientIndexHtml, 'utf-8')
-    expect(html).toContain('name="signup"')
+    expect(html).toContain('name="contact"')
     expect(html).toContain('data-netlify="true"')
     expect(html).toContain('data-netlify-honeypot="bot-field"')
     expect(html).toContain('name="bot-field"')
