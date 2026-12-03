@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
 import { Mission } from '@/components/Mission'
+import { Resources } from '@/components/Resources'
 import { StandardsAdvocacy } from '@/components/StandardsAdvocacy'
 import { WhatWeDo } from '@/components/WhatWeDo'
 
@@ -26,6 +27,7 @@ function Home() {
         <Events />
         {/* <EmailSignup /> */}
         <ContactForm />
+        <Resources />
       </main>
       <Footer />
     </>
