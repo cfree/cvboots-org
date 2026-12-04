@@ -17,6 +17,8 @@ export type CvbaEvent = {
   /** Full text shown in the details modal; blank lines start new paragraphs */
   description: string
   link?: { label: string; url: string }
+  /** Optional second button, shown in outline style next to `link` */
+  secondaryLink?: { label: string; url: string }
 }
 
 export const EVENTS: Array<CvbaEvent> = [
@@ -166,6 +168,33 @@ Open to all regardless of race, gender identity or skill level.`,
     description: `Join us at BLUF Palm Springs' last social of 2026, at the Tool Shed from 7:45 PM until late.
 
 The Coachella Valley Bootblack Association will be on site providing our services, so wear your boots and get them shined while you're there.`,
+  },
+  {
+    id: 'gear-xl-2026-12',
+    title: 'GEAR XL: Winter Edition',
+    date: '2026-12-11',
+    startTime: '21:00',
+    endTime: '02:00',
+    venue: 'The Brass Rail',
+    address: '3796 5th Ave, San Diego, CA 92103',
+    image: '/images/events/2026-12-11_gear-xl.jpg',
+    imageAlt:
+      'GEAR XL Winter Edition flyer: DJ Jason James, Friday, Dec. 11th 2026 at The Brass Rail. Bootblack and demos by Mr. Palm Springs Bootblack 2027 Kobol',
+    summary:
+      'Newly titled Pup Kobol (Mr. Palm Springs Bootblack 2027) returns to the bootblack stand at GEAR XL! Stop by and get your gear shiny.',
+    description: `Newly titled Pup Kobol (Mr. Palm Springs Bootblack 2027) returns to the bootblack stand this month! Be sure to stop by and get your gear shiny. Kobol will also be doing bootblack demos throughout the night.
+
+About the party: the last GEAR XL of the year, with DJ Jason James back from Washington, DC, burly GoGos, vendors, and Mr. San Diego Leather 2026 Sal Leon at the clothing check.
+
+Tickets are $18 in advance and $20 at the door.`,
+    link: {
+      label: 'Get Tickets',
+      url: 'https://www.tickettailor.com/events/gearblackoutparty/2538690',
+    },
+    secondaryLink: {
+      label: 'Follow on Instagram',
+      url: 'https://www.instagram.com/gear.xl',
+    },
   },
 ]
 
