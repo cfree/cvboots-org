@@ -126,6 +126,47 @@ RSVP by emailing gary@leatherarchives.org.`,
       url: 'mailto:gary@leatherarchives.org?subject=RSVP%20for%20Cocktails%20%26%20Cowhides',
     },
   },
+  {
+    id: 'boots-and-bullshit-2026-12',
+    title: 'Boots & Bullshit',
+    date: '2026-12-17',
+    startTime: '19:00',
+    endTime: '21:00',
+    venue: 'Off Ramp Leathers',
+    address: '650 E Sunny Dunes Rd, Ste 3, Palm Springs, CA',
+    image: '/images/events/2026-12-17_boots-and-bullshit.jpg',
+    imageAlt:
+      'Boots & Bullshit flyer: Thursday, Dec. 17th, 7–9 PM at Off Ramp Leather, Palm Springs',
+    summary:
+      "Bootblacks take over Off Ramp! We're giving the consignment rack's leather the care it deserves. New to bootblacking? We'll guide you. No cover charge.",
+    description: `The Coachella Valley Bootblack Association is giving back at Off Ramp Leathers in Palm Springs.
+
+Every piece on the consignment rack has a history. Someone wore it, lived in it and made memories in it. Now we're giving that leather the care it deserves so it's ready for its next story.
+
+Baby bootblack? This is the perfect place to start. We'll be right there to guide you through cleaning, conditioning and shining, one piece at a time. Already know your way around a kit? Come sharpen your skills and help someone new find theirs.
+
+Connect with your community, honor the history and care for the leather.
+
+Co-hosted by Sky & Kobol. No cover charge. Kits welcome. Don't have one? We'll set you up.
+
+Open to all regardless of race, gender identity or skill level.`,
+  },
+  {
+    id: 'bluf-social-2026-12',
+    title: 'BLUF Palm Springs Social',
+    date: '2026-12-05',
+    startTime: '19:45',
+    venue: 'Tool Shed',
+    address: '600 E Sunny Dunes Rd, Palm Springs, CA 92264',
+    image: '/images/events/2026-12-05_bluf-social.jpg',
+    imageAlt:
+      'BLUF Palm Springs flyer: black leather engineer boots and a muir cap. Last social of 2026, Saturday, December 5th from 7:45 to late at The Tool Shed, Palm Springs',
+    summary:
+      "We're bootblacking at BLUF Palm Springs' last social of 2026. Wear your boots and get them shined.",
+    description: `Join us at BLUF Palm Springs' last social of 2026, at the Tool Shed from 7:45 PM until late.
+
+The Coachella Valley Bootblack Association will be on site providing our services, so wear your boots and get them shined while you're there.`,
+  },
 ]
 
 function parseDate(date: string) {
