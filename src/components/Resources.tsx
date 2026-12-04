@@ -20,7 +20,7 @@ export const RESOURCES: Array<Resource> = [
     name: 'Rough Trade Gear',
     url: 'https://www.roughtradegear.com',
     description:
-      'Leather, gear, and bootblack supplies in the heart of Palm Springs, and home of our Boots & Bullshit nights. Stop in and say hi.',
+      'Leather, gear, and bootblack supplies in the heart of Palm Springs. Stop in and say hi.',
     detail: '321 E Arenas Rd, Palm Springs, CA',
   },
 ]
