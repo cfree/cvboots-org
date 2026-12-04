@@ -188,16 +188,31 @@ function EventDetails({ event }: { event: CvbaEvent }) {
                 </div>
               </Dialog.Description>
 
-              {event.link && (
-                <Button asChild size="lg" className="mt-8">
-                  <a
-                    href={event.link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {event.link.label}
-                  </a>
-                </Button>
+              {(event.link || event.secondaryLink) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {event.link && (
+                    <Button asChild size="lg">
+                      <a
+                        href={event.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {event.link.label}
+                      </a>
+                    </Button>
+                  )}
+                  {event.secondaryLink && (
+                    <Button asChild size="lg" variant="outline">
+                      <a
+                        href={event.secondaryLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {event.secondaryLink.label}
+                      </a>
+                    </Button>
+                  )}
+                </div>
               )}
             </div>
           </div>
