@@ -1,8 +1,10 @@
 export type CvbaEvent = {
   id: string
   title: string
-  /** YYYY-MM-DD, local to the venue */
+  /** YYYY-MM-DD, local to the venue. For a repeating event, the first date. */
   date: string
+  /** Repeats monthly, e.g. weekday 0 (Sunday), weeks [2, 4] = 2nd & 4th Sundays */
+  repeats?: { weekday: number; weeks: Array<number> }
   /** YYYY-MM-DD, last day of a multi-day event */
   endDate?: string
   /** 24-hour HH:MM */
@@ -22,6 +24,28 @@ export type CvbaEvent = {
 }
 
 export const EVENTS: Array<CvbaEvent> = [
+  {
+    id: 'tool-shed-sundays',
+    title: 'Sunday Beer Bust',
+    date: '2027-01-10',
+    repeats: { weekday: 0, weeks: [2, 4] },
+    startTime: '15:00',
+    endTime: '18:00',
+    venue: 'Tool Shed',
+    address: '600 E Sunny Dunes Rd, Palm Springs, CA 92264',
+    image: '/images/events/tool-shed-sunday-beer-bust.jpg',
+    imageAlt:
+      'Tool Shed Sunday Beer Bust flyer: all day, 10AM to 2AM, with DJ Mixie, at 600 E. Sunny Dunes Rd, Palm Springs',
+    summary:
+      "We're at the Tool Shed on the 2nd and 4th Sunday of every month. Wear your boots and get them shined.",
+    description: `Find us at the Tool Shed's Sunday Beer Bust in Palm Springs on the 2nd and 4th Sunday of every month. Beer Bust goes all day, 10 AM to 2 AM, and the Coachella Valley Bootblack Association will be on site from 3 to 6 PM.
+
+Wear your boots and get them shined while you're there.`,
+    link: {
+      label: 'Visit Tool Shed',
+      url: 'https://www.pstoolshed.com/index.html',
+    },
+  },
   {
     id: 'twelve-boots-of-xmas-2026',
     title: 'Twelve Boots of Xmas',
@@ -170,6 +194,22 @@ Open to all regardless of race, gender identity or skill level.`,
 The Coachella Valley Bootblack Association will be on site providing our services, so wear your boots and get them shined while you're there.`,
   },
   {
+    id: 'bluf-social-2027-01',
+    title: 'BLUF Palm Springs Social',
+    date: '2027-01-02',
+    startTime: '19:45',
+    venue: 'Tool Shed',
+    address: '600 E Sunny Dunes Rd, Palm Springs, CA 92264',
+    image: '/images/events/2027-01-02_bluf-social.jpg',
+    imageAlt:
+      'BLUF Palm Springs flyer: four men in black leather jackets, breeches, and tall boots talking in a circle. New Years Weekend, Saturday, January 2nd, 2027, from 7:45pm to late at The Tool Shed',
+    summary:
+      "Keep the New Year's celebration going with BLUF Palm Springs. Wear your boots and we'll get them shined.",
+    description: `Keep the celebration going at BLUF Palm Springs' New Year's weekend social, at the Tool Shed from 7:45 PM until late.
+
+The Coachella Valley Bootblack Association will be on site providing our services, so wear your boots and start 2027 with a fresh shine.`,
+  },
+  {
     id: 'gear-xl-2026-12',
     title: 'GEAR XL: Winter Edition',
     date: '2026-12-11',
@@ -194,6 +234,91 @@ Tickets are $18 in advance and $20 at the door.`,
     secondaryLink: {
       label: 'Follow on Instagram',
       url: 'https://www.instagram.com/gear.xl',
+    },
+  },
+  {
+    id: 'for-the-love-of-leather-2027',
+    title: 'For the Love of Leather',
+    date: '2027-02-13',
+    endDate: '2027-02-14',
+    venue: 'ANIMAL',
+    address: '428 S Hewitt St, Los Angeles, CA 90013',
+    image: '/images/events/2027-02-13_for-the-love-of-leather.jpg',
+    imageAlt:
+      'For the Love of Leather flyer: a winged black boot with red laces holding a bow and arrow. February 13–14 at ANIMAL. Vendors, bootblacking, workshops, meet n greet, cigar party',
+    summary:
+      "Two days of bootblacking, leather education, and community in LA over Valentine's weekend. Saturday is free.",
+    description: `The Los Angeles Bootblack Collective presents a Valentine's weekend of bootblacking, leather education, and community at ANIMAL in Los Angeles. All experience levels are welcome.
+
+Saturday, February 13, 6–10 PM: Meet & Greet and Vendor Market, with music from DJ Amante. Free and open to everyone, no ticket needed.
+
+Sunday, February 14, noon–6 PM: Bootblack and leather education sessions. Ticket required.
+
+Sunday, February 14, 8 PM: Boots, Cigar & Chocolate Party. Ticket required.
+
+Sunday tickets: the full package is $65 ($50 early bird through January 11) and includes the education sessions, the party, and a starter bootblack kit. The education pass and the party pass are $30 each.
+
+The schedule is tentative, so check the ticket page for updates.`,
+    link: {
+      label: 'Get Tickets',
+      url: 'https://events.humanitix.com/for-the-love-of-leather/tickets',
+    },
+  },
+  {
+    id: 'house-of-bears-2027',
+    title: 'House of Bears',
+    date: '2027-02-20',
+    startTime: '21:00',
+    endTime: '02:00',
+    venue: 'The Sonoran',
+    address: '1555 S Palm Canyon Dr, Palm Springs, CA 92264',
+    image: '/images/events/2027-02-20_house-of-bears.jpg',
+    imageAlt:
+      'H.O.L House of Leather logo in white over a gray silhouette of two men in caps and boots',
+    summary:
+      "We're bootblacking at House of Leather's Bear Week dance party. Find us in the Red Room and get your boots shined.",
+    description: `House of Leather (H.O.L) presents House of Bears, its Palm Springs Bear Week 2027 dance party at The Sonoran.
+
+The Coachella Valley Bootblack Association will be providing our services in the Red Room, with Sky Russell (Mr. Mister Kink 2026) and Brawn on the stand. Wear your boots and get them shined.
+
+About the party: special guest DJ Tony Ruiz with Matt Consola in the Main Room, Moody and Either of Us in the Manhole Room, plus leather and fetish vendors, a pup mosh area, and an outdoor cigar area. Dress code is leather, kink, fetish, pup gear, or whatever makes you feel sexy.
+
+Advance tickets start at $25 while supplies last, or $50 at the door. 21+.`,
+    link: {
+      label: 'Get Tickets',
+      url: 'https://sickening.events/e/hob2027',
+    },
+  },
+  {
+    id: 'oasis-2027-01',
+    title: "Oasis: A Benefit for Martha's Village",
+    date: '2027-01-21',
+    startTime: '19:00',
+    endTime: '21:00',
+    venue: 'The Social Cafe and Lounge',
+    address: '2825 E Tahquitz Canyon Way, Bldg C, Palm Springs, CA 92262',
+    image: '/images/events/2027-01-21_oasis.jpg',
+    imageAlt:
+      "Oasis save the date: A Palm Springs Benefit for Martha's Village. Thursday, Jan 21, 2027, 7:00pm to 9:00pm at The Social Cafe and Lounge",
+    summary:
+      "We're teaming up with local titleholders to raise money for the teen youth at Martha's Village. Silent auction, DJ, and boot shines.",
+    description: `The Coachella Valley Bootblack Association is teaming up with local titleholders to support those in need. Come hang out, meet new people, and help us raise money for the teen youth at Martha's Village.
+
+Bid on one-of-a-kind baskets in our silent auction, each put together by one of our hosts.
+
+Your hosts:
+Bunny, Mr. Hunters Leather 2028
+George, Mr. CMEN 2027
+Jewells, Mister Palm Springs Spirit of Indulgence Leather 2027
+Kobol, Mr. Palm Springs Bootblack 2027, CVBA Co-founder
+Rodolfo, Mr. Cachondo 2026
+Rory, Mr. Palm Springs Leather 2027
+Sky, CVBA Co-founder
+
+There will be a DJ, a cigar area with bootblacking services, and an open kitchen serving pizza, wings, pretzels, and sliders. The bar has beer, wine, and agave-based alcohol, plus a special mocktail menu.`,
+    link: {
+      label: 'RSVP on Partiful',
+      url: 'https://partiful.com/e/ymPVI4zbuMa7dLsTgMHe',
     },
   },
 ]
@@ -239,10 +364,37 @@ export function formatEventTime(event: CvbaEvent) {
   return event.endTime ? `${start} – ${formatTime(event.endTime)}` : start
 }
 
-/** Events happening (or still running) today or later, soonest first. */
+/** The first date of a repeating event that is on or after `from`. */
+function nextRepeat(
+  { weekday, weeks }: NonNullable<CvbaEvent['repeats']>,
+  from: Date,
+) {
+  const day = new Date(from)
+  // Days 1–7 of a month are each weekday's 1st, 8–14 its 2nd, and so on.
+  while (
+    day.getDay() !== weekday ||
+    !weeks.includes(Math.ceil(day.getDate() / 7))
+  ) {
+    day.setDate(day.getDate() + 1)
+  }
+  const month = String(day.getMonth() + 1).padStart(2, '0')
+  const date = String(day.getDate()).padStart(2, '0')
+  return `${day.getFullYear()}-${month}-${date}`
+}
+
+/**
+ * Events happening (or still running) today or later, soonest first.
+ * A repeating event is listed once, on its next date.
+ */
 export function upcomingEvents(events: Array<CvbaEvent>, now = new Date()) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   return events
+    .map((event) => {
+      if (!event.repeats) return event
+      const first = parseDate(event.date)
+      const from = first > today ? first : today
+      return { ...event, date: nextRepeat(event.repeats, from) }
+    })
     .filter((event) => parseDate(event.endDate ?? event.date) >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
 }

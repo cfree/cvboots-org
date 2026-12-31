@@ -40,6 +40,11 @@
   box-sizing: border-box;
 }
 
+/* The design is light only; this stops browsers' auto dark mode recoloring it. */
+:root {
+  color-scheme: only light;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
