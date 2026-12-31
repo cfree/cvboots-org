@@ -274,7 +274,7 @@ The schedule is tentative, so check the ticket page for updates.`,
     address: '1555 S Palm Canyon Dr, Palm Springs, CA 92264',
     image: '/images/events/2027-02-20_house-of-bears.jpg',
     imageAlt:
-      'H.O.L House of Leather logo in white over a gray silhouette of two men in caps and boots',
+      'House of Leather presents House of Bears flyer: Palm Springs Bear Weekend 2027, February 20th, with bootblack Sky Russell, co-founder of Coachella Valley Bootblack Association',
     summary:
       "We're bootblacking at House of Leather's Bear Week dance party. Find us in the Red Room and get your boots shined.",
     description: `House of Leather (H.O.L) presents House of Bears, its Palm Springs Bear Week 2027 dance party at The Sonoran.
