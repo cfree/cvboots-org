@@ -28,7 +28,9 @@ export function ScrollReveal({
           observer.disconnect()
         }
       },
-      { threshold: 0.2 },
+      // Trigger on distance into the viewport, not a share of the element: a
+      // section several screens tall (events on a phone) never reaches a ratio.
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()
