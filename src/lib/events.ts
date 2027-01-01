@@ -321,6 +321,30 @@ There will be a DJ, a cigar area with bootblacking services, and an open kitchen
       url: 'https://partiful.com/e/ymPVI4zbuMa7dLsTgMHe',
     },
   },
+  {
+    id: 'eagle-la-mr-leather-2027',
+    title: 'Eagle LA Mr Leather Contest',
+    date: '2027-01-08',
+    endDate: '2027-01-09',
+    venue: 'Eagle LA',
+    address: '4219 Santa Monica Blvd, Los Angeles, CA',
+    image: '/images/events/2027-01-08_eagle-la-mr-leather.jpg',
+    imageAlt:
+      'Eagle LA Mr Leather Contest 2027 flyer: SoCal Embers Cigar Social meet and greet, Friday, Jan 8 at 9PM, no cover. Contest Saturday, Jan 9, 8PM to 2AM, $8 cover',
+    summary:
+      "CVBA's Kobol is bootblacking both nights: Friday's cigar social and Saturday's contest. Get your boots shined.",
+    description: `Eagle LA crowns its Mr Leather 2027, and CVBA co-founder Kobol (Mr. Palm Springs Bootblack 2027) will be bootblacking both nights. Wear your boots and get them shined.
+
+Friday, January 8, 9 PM: Meet & Greet and SoCal Embers Cigar Social. No cover.
+
+Saturday, January 9, 8 PM–2 AM: Eagle LA Mr Leather Contest 2027. $8 cover.
+
+For contest details and applications, contact Charlie@EagleLA.com.`,
+    link: {
+      label: 'Visit Eagle LA',
+      url: 'https://eaglela.com/home/',
+    },
+  },
 ]
 
 function parseDate(date: string) {
